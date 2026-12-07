@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anas Abdul Rauf | 08 December</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#030303;
+    color:#f4e8e8;
+    font-family:'Cormorant Garamond',serif;
+    overflow-x:hidden;
+}
+
+#background{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    width:100%;
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:1;
+    animation:fade .8s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.book{
+    width:min(760px,100%);
+    min-height:650px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:45px 28px;
+    background:linear-gradient(145deg,#160509,#050505 75%);
+    border:1px solid rgba(155,35,50,.65);
+    box-shadow:0 15px 60px #000,0 0 30px rgba(130,0,20,.15);
+}
+
+.book:before{
+    content:"";
+    position:absolute;
+    inset:9px;
+    border:1px solid rgba(190,140,110,.25);
+    pointer-events:none;
+}
+
+.inner{
+    width:100%;
+    position:relative;
+    z-index:2;
+}
+
+.label{
+    font-family:'Playfair Display',serif;
+    color:#bd8d79;
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:24px;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+    font-size:clamp(36px,8vw,65px);
+    line-height:1.2;
+    color:#f4e4e1;
+}
+
+h2{
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+    font-size:clamp(27px,6vw,42px);
+    color:#f0d8d6;
+    margin-bottom:24px;
+}
+
+p{
+    color:#d7c3c1;
+    font-size:21px;
+    line-height:1.7;
+    max-width:550px;
+    margin:auto;
+}
+
+.script{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(28px,6vw,40px);
+    color:#c83b50;
+    margin:22px 0;
+}
+
+.heart{
+    font-size:30px;
+    color:#df102f;
+    text-shadow:0 0 15px #f0002d;
+    margin:18px 0;
+}
+
+.line{
+    width:100px;
+    height:1px;
+    margin:22px auto;
+    background:linear-gradient(90deg,transparent,#bd987b,transparent);
+}
+
+button{
+    padding:13px 26px;
+    margin-top:28px;
+    background:rgba(70,0,15,.15);
+    border:1px solid #9e293b;
+    color:#f1dada;
+    font-family:'Playfair Display',serif;
+    font-size:11px;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#841329;
+    box-shadow:0 0 25px #8c1028;
+}
+
+.page-number{
+    position:absolute;
+    bottom:23px;
+    left:0;
+    right:0;
+    font-size:10px;
+    letter-spacing:5px;
+    color:#987274;
+}
+
+/* PAGE ONE - ROSE INVITATION */
+
+.cover{
+    padding:0;
+    background:
+      linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.25) 50%,#030303 100%),
+      url("rose.jpg") center/cover no-repeat;
+}
+
+.invitation{
+    width:min(410px,83%);
+    min-height:440px;
+    margin:35px 0 65px;
+    padding:35px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:rgba(5,4,5,.92);
+    border:1px solid #a17a68;
+    outline:1px solid rgba(190,145,110,.3);
+    outline-offset:7px;
+}
+
+.invitation h1{
+    font-size:clamp(33px,7vw,48px);
+}
+
+.invitation p{
+    font-size:16px;
+}
+
+/* ROSE IMAGE */
+
+.rose-image{
+    width:min(310px,85%);
+    height:235px;
+    object-fit:cover;
+    padding:5px;
+    border:1px solid #8e2538;
+    box-shadow:0 0 25px rgba(150,0,25,.3);
+    margin:20px auto;
+}
+
+/* MEMORIES */
+
+.memory-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    max-width:520px;
+    margin:22px auto;
+}
+
+.memory-card{
+    background:#0b0608;
+    border:1px solid #70202f;
+    padding:8px;
+}
+
+.memory-card svg{
+    width:100%;
+    height:160px;
+    display:block;
+    background:radial-gradient(circle,#51101d,#070506 75%);
+}
+
+.memory-card span{
+    display:block;
+    font-family:'Dancing Script',cursive;
+    font-size:21px;
+    color:#d998a0;
+    padding:9px 0;
+}
+
+/* DATE */
+
+.date{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(34px,8vw,58px);
+    color:#d99a9f;
+    letter-spacing:4px;
+    margin:24px 0;
+    text-shadow:0 0 20px #760c20;
+}
+
+/* COUNTDOWN */
+
+.timer{
+    font-family:'Playfair Display',serif;
+    color:#e8a6ac;
+    font-size:clamp(24px,6vw,38px);
+    margin:28px 0;
+}
+
+/* PARTICLE HEART */
+
+.heart-area{
+    width:100%;
+    max-width:500px;
+    height:300px;
+    margin:15px auto;
+}
+
+#heartCanvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+@media(max-width:500px){
+    .page{padding:10px}
+    .book{min-height:620px;padding:40px 20px}
+    .invitation{min-height:400px}
+    p{font-size:19px}
+    .memory-grid{gap:7px}
+    .memory-card svg{height:135px}
+    .memory-card span{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="background"></canvas>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<div class="book cover">
+    <div class="invitation">
+        <div class="label">A SPECIAL INVITATION</div>
+        <div class="heart">♥</div>
+        <p style="font-size:11px;letter-spacing:4px">THIS CELEBRATION IS FOR</p>
+        <h1>Anas Abdul Rauf</h1>
+        <div class="line"></div>
+        <p>A special day. A beautiful celebration.</p>
+        <div class="date" style="font-size:24px">08 DECEMBER</div>
+        <button onclick="goToPage(2)">OPEN INVITATION</button>
+    </div>
+    <div class="page-number">01 — THE INVITATION</div>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<div class="book">
+    <div class="inner">
+        <div class="label">A SPECIAL MOMENT</div>
+        <h2>ANAS</h2>
+        <p>A little world made of a thousand glowing moments.</p>
+
+        <div class="heart-area">
+            <canvas id="heartCanvas"></canvas>
+        </div>
+
+        <div class="script">A heart full of wishes.</div>
+        <button onclick="goToPage(3)">NEXT PAGE</button>
+    </div>
+    <div class="page-number">02 — A LITTLE MAGIC</div>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<div class="book">
+    <div class="inner">
+        <div class="label">A LETTER FOR YOU</div>
+        <div class="heart">♥</div>
+        <h2>Dear ANAS</h2>
+        <p>
+            This little collection is made for your special day.
+            Every page carries a wish, every word carries warmth,
+            and every moment is meant to make this day memorable.
+        </p>
+        <div class="line"></div>
+        <div class="script">A page written just for you.</div>
+        <button onclick="goToPage(4)">TURN THE PAGE</button>
+    </div>
+    <div class="page-number">03 — THE LETTER</div>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<div class="book">
+    <div class="inner">
+        <div class="label">FAIRY TALE MEMORIES</div>
+        <h2>ANAS</h2>
+        <p style="font-size:17px">A little fairy world under the stars.</p>
+
+        <div class="memory-grid">
+
+            <div class="memory-card">
+                <svg viewBox="0 0 200 170">
+                    <circle cx="100" cy="42" r="19" fill="#e8bda9"/>
+                    <path d="M81 40 Q82 10 110 20 Q130 28 119 53 Q100 35 81 40" fill="#160b10"/>
+                    <path d="M83 68 Q100 60 117 68 L135 145 L65 145Z" fill="#94152e"/>
+                    <path d="M88 76 Q30 26 34 89 Q45 112 88 98Z" fill="#e8c6d8"/>
+                    <path d="M115 76 Q170 26 166 89 Q155 112 115 98Z" fill="#e8c6d8"/>
+                    <path d="M91 143L82 167 M109 143L119 167" stroke="#e8bda9" stroke-width="6"/>
+                    <circle cx="30" cy="25" r="3" fill="#cda478"/>
+                </svg>
+                <span>Fairy wishes</span>
+            </div>
+
+            <div class="memory-card">
+                <svg viewBox="0 0 200 170">
+                    <circle cx="75" cy="43" r="18" fill="#e8bda9"/>
+                    <path d="M57 39 Q62 10 85 21 Q104 28 94 50 Q76 33 57 39" fill="#160b10"/>
+                    <path d="M61 69 Q75 59 89 69 L104 145 L49 145Z" fill="#b52543"/>
+                    <path d="M65 76 Q17 37 24 90 Q35 110 67 99Z" fill="#ead0dd"/>
+                    <path d="M88 76 Q133 37 130 90 Q120 110 89 99Z" fill="#ead0dd"/>
+                    <circle cx="143" cy="55" r="18" fill="#d8a88e"/>
+                    <path d="M125 51 Q130 23 151 33 Q167 41 159 62 Q142 45 125 51" fill="#160b10"/>
+                    <path d="M128 79 Q143 70 157 80 L170 145 L115 145Z" fill="#661326"/>
+                    <path d="M128 86Q102 68 107 97L132 103 M156 86Q184 66 185 97L158 103" fill="#ead0dd"/>
+                    <path d="M97 88Q112 75 128 88" fill="none" stroke="#e8bda9" stroke-width="5"/>
+                </svg>
+                <span>Fairy-tale dreams</span>
+            </div>
+
+        </div>
+
+        <div class="script">A little magic for your day.</div>
+        <button onclick="goToPage(5)">NEXT PAGE</button>
+    </div>
+    <div class="page-number">04 — FAIRY MEMORIES</div>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<div class="book">
+    <div class="inner">
+        <div class="label">A RED ROSE</div>
+        <h2>ANAS</h2>
+        <img src="rose.jpg" class="rose-image" alt="Red roses">
+        <div class="script">One rose, a thousand wishes.</div>
+        <p>May every chapter of your life bloom with happiness and success.</p>
+        <button onclick="goToPage(6)">TURN THE PAGE</button>
+    </div>
+    <div class="page-number">05 — THE ROSE</div>
+</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+<div class="book">
+    <div class="inner">
+        <div class="label">SAVE THIS DATE</div>
+        <h2>ANAS</h2>
+        <div class="heart">♥</div>
+        <p style="font-size:13px;letter-spacing:5px">SPECIAL DAY</p>
+        <div class="date">08 DECEMBER</div>
+        <div class="line"></div>
+        <p>A date that deserves a beautiful celebration.</p>
+        <div class="script">Let the special moments begin.</div>
+        <button onclick="goToPage(7)">NEXT PAGE</button>
+    </div>
+    <div class="page-number">06 — SPECIAL DAY</div>
+</div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="p7">
+<div class="book">
+    <div class="inner">
+        <div class="label">BIRTHDAY WISHES</div>
+        <div class="heart">♥</div>
+        <h2>Happy Birthday, ANAS</h2>
+        <p>
+            May this year bring you new opportunities,
+            beautiful achievements and peaceful days.
+            May every dream find its way to reality,
+            and may happiness always stay with you.
+        </p>
+        <div class="line"></div>
+        <div class="script">You deserve the very best.</div>
+        <button onclick="goToPage(8)">MIDNIGHT COUNTDOWN</button>
+    </div>
+    <div class="page-number">07 — BIRTHDAY WISHES</div>
+</div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page" id="p8">
+<div class="book">
+    <div class="inner">
+        <div class="label">WAITING FOR MIDNIGHT</div>
+        <h2>ANAS</h2>
+        <p>Your special moment is almost here.</p>
+        <div class="date" style="font-size:34px">08 DECEMBER</div>
+        <div class="timer" id="timer">COMING SOON</div>
+        <p id="countText">Countdown begins 7 December at 11 PM.</p>
+        <button id="surpriseButton" onclick="goToPage(9)" style="display:none">
+            OPEN YOUR SURPRISE ♥
+        </button>
+        <button onclick="goToPage(9)">LAST PAGE</button>
+    </div>
+    <div class="page-number">08 — MIDNIGHT</div>
+</div>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page" id="p9">
+<div class="book">
+    <div class="inner">
+        <div class="label">A SPECIAL WISH</div>
+        <h2>ANAS</h2>
+        <div class="heart-area">
+            <canvas id="heartCanvasFinal"></canvas>
+        </div>
+        <div class="script">Happy Birthday</div>
+        <h1 style="font-size:43px">ANAS</h1>
+        <div class="line"></div>
+        <p>May your life be filled with happiness, peace and unforgettable memories.</p>
+        <div class="date" style="font-size:25px">08 DECEMBER</div>
+        <div class="heart">♥</div>
+    </div>
+    <div class="page-number">09 — THE FINAL PAGE</div>
+</div>
+</section>
+
+<script>
+
+// PAGE CHANGE
+function goToPage(number){
+    document.querySelectorAll(".page").forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    document.getElementById("p"+number).classList.add("active");
+    window.scrollTo(0,0);
+}
+
+// COUNTDOWN - PAKISTAN TIME
+const birthdayTime = new Date("2026-12-08T00:00:00+05:00").getTime();
+const countdownStart = new Date("2026-12-07T23:00:00+05:00").getTime();
+
+function updateCountdown(){
+
+    const now = Date.now();
+    const timer = document.getElementById("timer");
+    const message = document.getElementById("countText");
+    const button = document.getElementById("surpriseButton");
+
+    if(
+        localStorage.getItem("anasBirthdayUnlocked") === "yes" ||
+        now >= birthdayTime
+    ){
+        localStorage.setItem("anasBirthdayUnlocked","yes");
+        timer.innerText = "IT'S YOUR DAY ♥";
+        message.innerText = "Happy Birthday, ANAS! Your surprise is unlocked.";
+        button.style.display = "inline-block";
+        return;
+    }
+
+    if(now < countdownStart){
+        timer.innerText = "COMING SOON";
+        message.innerText = "Countdown begins 7 December at 11 PM.";
+        return;
+    }
+
+    const remaining = birthdayTime - now;
+
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timer.innerText =
+        String(hours).padStart(2,"0") + " : " +
+        String(minutes).padStart(2,"0") + " : " +
+        String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// RED BACKGROUND PARTICLES
+const bg = document.getElementById("background");
+const bgCtx = bg.getContext("2d");
+let particles = [];
+
+function resizeBackground(){
+    bg.width = window.innerWidth;
+    bg.height = window.innerHeight;
+    particles = [];
+
+    for(let i=0;i<130;i++){
+        particles.push({
+            x:Math.random()*bg.width,
+            y:Math.random()*bg.height,
+            size:Math.random()*2+0.4,
+            speed:Math.random()*0.5+0.1,
+            opacity:Math.random()*0.8
+        });
+    }
+}
+
+function animateBackground(){
+    bgCtx.clearRect(0,0,bg.width,bg.height);
+
+    particles.forEach(function(p){
+        bgCtx.beginPath();
+        bgCtx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        bgCtx.fillStyle="rgba(220,5,35,"+p.opacity+")";
+        bgCtx.shadowBlur=10;
+        bgCtx.shadowColor="red";
+        bgCtx.fill();
+
+        p.y -= p.speed;
+
+        if(p.y<0){
+            p.y=bg.height;
+            p.x=Math.random()*bg.width;
+        }
+    });
+
+    requestAnimationFrame(animateBackground);
+}
+
+resizeBackground();
+animateBackground();
+window.addEventListener("resize",resizeBackground);
+
+// PARTICLE HEART EFFECT
+function createParticleHeart(canvasId){
+
+    const canvas = document.getElementById(canvasId);
+    const context = canvas.getContext("2d");
+    let dots = [];
+
+    function setup(){
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
+        canvas.width = width * devicePixelRatio;
+        canvas.height = height * devicePixelRatio;
+
+        context.setTransform(
+            devicePixelRatio,0,0,devicePixelRatio,0,0
+        );
+
+        dots=[];
+
+        for(let i=0;i<1000;i++){
+            const t=Math.random()*Math.PI*2;
+            const scale=.55+Math.random()*.45;
+
+            const x=16*Math.pow(Math.sin(t),3);
+            const y=-(13*Math.cos(t)
+                -5*Math.cos(2*t)
+                -2*Math.cos(3*t)
+                -Math.cos(4*t));
+
+            dots.push({
+                x:width/2+x*5.2*scale,
+                y:height/2+y*5.2*scale,
+                r:Math.random()*1.8+.3,
+                alpha:Math.random()*.8+.15,
+                phase:Math.random()*6
+            });
+        }
+    }
+
+    function draw(){
+        const width=canvas.clientWidth;
+        const height=canvas.clientHeight;
+
+        context.clearRect(0,0,width,height);
+
+        dots.forEach(function(d){
+            const glow=.55+.45*Math.sin(Date.now()/450+d.phase);
+
+            context.beginPath();
+            context.arc(d.x,d.y,d.r,0,Math.PI*2);
+            context.fillStyle="rgba(255,8,40,"+(d.alpha*glow)+")";
+            context.shadowBlur=10;
+            context.shadowColor="#f00030";
+            context.fill();
+        });
+
+        requestAnimationFrame(draw);
+    }
+
+    setup();
+    draw();
+    window.addEventListener("resize",setup);
+}
+
+createParticleHeart("heartCanvas");
+createParticleHeart("heartCanvasFinal");
+
+</script>
+
+</body>
+</html>
